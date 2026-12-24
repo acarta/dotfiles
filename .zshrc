@@ -60,7 +60,7 @@ COMPLETION_WAITING_DOTS="true"
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(
-    adb
+    #adb
     alias-finder
     aliases
     brew
@@ -121,6 +121,19 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
+# SymmetricFlowModels: REPL with the prebuilt sysimage (~18s -> <1s startup).
+# Falls back to a plain REPL if the sysimage hasn't been built yet.
+# Rebuild after any CloudAtlas change: julia --project=. scripts/build_sysimage.jl
+jsfm() {
+    local proj=/Users/aaroncarta/Projects/SymmetricFlowModels
+    local sysimg="$proj/build/SymmetricFlowModels.dylib"
+    if [ -f "$sysimg" ]; then
+        julia -J "$sysimg" --project="$proj" "$@"
+    else
+        julia --project="$proj" "$@"
+    fi
+}
+
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 #source /home/acarta/.oh-my-git/prompt.sh
 
@@ -155,7 +168,6 @@ function gi() { curl -sLw n https://www.toptal.com/developers/gitignore/api/$@ ;
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
-source '/usr/local/opt/autoenv/activate.sh'
 
 #export PATH="/usr/local/sbin:$PATH"
 

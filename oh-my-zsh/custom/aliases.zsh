@@ -9,23 +9,23 @@
 # }
 
 #set apt aliases
-function _set_pkg_aliases()
-{
-	  if [ -x $(which apt) ]; then
-		    alias pkgsearch='aptitude search'
-		    alias pkgshow='apt show'
-		    alias pkginst='sudo apt install -V'
-		    alias pkgupd='sudo apt update'
-		    alias pkgupg='sudo apt dist-upgrade -V && sudo apt autoremove'
-		    alias pkgupgd='sudo apt update && sudo apt dist-upgrade -V && sudo apt autoremove'
-		    alias pkgrm='sudo apt remove'
-		    alias pkgpurge='sudo apt remove --purge'
-		    alias pkgfiles='dpkg --listfiles'
-	  fi
-}
+#function _set_pkg_aliases()
+#{
+		#if [ -x $(which apt) ]; then
+				#alias pkgsearch='aptitude search'
+				#alias pkgshow='apt show'
+				#alias pkginst='sudo apt install -V'
+				#alias pkgupd='sudo apt update'
+				#alias pkgupg='sudo apt dist-upgrade -V && sudo apt autoremove'
+				#alias pkgupgd='sudo apt update && sudo apt dist-upgrade -V && sudo apt autoremove'
+				#alias pkgrm='sudo apt remove'
+				#alias pkgpurge='sudo apt remove --purge'
+				#alias pkgfiles='dpkg --listfiles'
+		#fi
+#}
 
 # _set_emacs_aliases
-_set_pkg_aliases
+#_set_pkg_aliases
 
 # system
 alias tailnf="tail -n20 -f"
@@ -46,3 +46,5 @@ alias tailnf="tail -n20 -f"
 
 # r
 alias r="radian"
+
+alias jpto="julia --project=@. --threads=8 -O3"
